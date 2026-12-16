@@ -1233,6 +1233,51 @@
     border: 1.5px solid rgba(255, 255, 255, 0.9);
     color: #FFFFFF;
   }
+
+  /* Business Info Footer */
+  .site-foot {
+    background: var(--warm);
+    border-top: 1px solid var(--line);
+    padding: 26px 0 24px;
+    color: var(--muted);
+  }
+  .site-foot .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sf-brand {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .sf-brand span { font-weight: 600; color: var(--muted); }
+  .sf-list {
+    list-style: none;
+    display: grid;
+    gap: 4px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .sf-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .sf-list b {
+    flex: 0 0 92px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .sf-list span { flex: 1 1 auto; min-width: 0; }
+  .sf-list a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .hero-disclaim {
+    font-size: 11px;
+    color: var(--faint);
+    line-height: 1.5;
+    margin-top: 6px;
+  }
 </style>
 </head>
 <body>
@@ -1267,6 +1312,7 @@
             <div class="hb-item"><span>매출 공개</span><strong>100%</strong></div>
             <div class="hb-item solid"><span>월 순수익</span><strong>806만</strong></div>
           </div>
+          <p class="hero-disclaim">* 월 순수익 806만 원은 직영점 실제 운영 사례 기준이며, 상권·운영 조건에 따라 상이할 수 있습니다.</p>
         </div>
         <div class="hero-arch">
           <img src="hero-instructor.jpg" alt="리본필라테스 전속 모델">
@@ -1507,7 +1553,7 @@
         </table>
         <div class="royalty-alert">점주 월 수익 300만 원 이하 시 로열티 0원 안전장치 적용</div>
       </div>
-      <p class="footnote">* 운영 가정을 적용한 예시이며 상권·운영 방식에 따라 실제 매출과 수익은 달라질 수 있습니다.</p>
+      <p class="footnote">* 직영점 실제 운영 사례 기준이며, 상권·운영 조건에 따라 실제 매출과 수익은 달라질 수 있습니다.</p>
     </div>
   </div>
 
@@ -1713,6 +1759,18 @@
       </div>
     </div>
   </div>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="sf-brand">리본필라테스 · 운영법인(상호) <span>리본오피셜(Reborn Official)</span></div>
+      <ul class="sf-list">
+        <li><b>대표자</b><span>박채영</span></li>
+        <li><b>사업자등록번호</b><span>590-37-01570</span></li>
+        <li><b>사업장소재지</b><span>서울특별시 구로구 경인로 572, 208,209호 일부(구로동, 스타팰리스)</span></li>
+        <li><b>가맹 상담 문의</b><span><a href="tel:010-7447-8988">010-7447-8988</a></span></li>
+      </ul>
+    </div>
+  </footer>
 
   <div class="sticky-cta">
     <div class="cta-inner">
