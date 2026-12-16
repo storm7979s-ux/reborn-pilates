@@ -179,6 +179,45 @@
     letter-spacing: -0.03em;
     white-space: nowrap;
   }
+  /* 계산기 안내 문구 강조 배지 */
+  .calc-guide {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 18px;
+    padding: 9px 11px;
+    background: #FFF4F4;
+    border: 1.5px solid rgba(199, 0, 11, 0.3);
+    border-left: 4px solid var(--red);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(199, 0, 11, 0.08);
+    font-size: clamp(10.5px, 2.9vw, 15px);
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: -0.04em;
+    color: #1F1F1F;
+    white-space: nowrap;
+  }
+  .calc-guide::before {
+    content: "";
+    flex: 0 0 auto;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 0 3px rgba(199, 0, 11, 0.15);
+    animation: guidePulse 1.5s ease-in-out infinite;
+  }
+  .calc-guide strong { color: var(--red); font-weight: 900; }
+  @keyframes guidePulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(199, 0, 11, 0.15); }
+    50% { box-shadow: 0 0 0 5px rgba(199, 0, 11, 0.30); }
+  }
+  @media (max-width: 350px) {
+    .calc-guide { font-size: 9.5px; padding: 8px 8px; gap: 4px; letter-spacing: -0.05em; }
+  }
 
   .hero-top {
     text-align: center;
@@ -1615,7 +1654,7 @@
     <div class="wrap">
       <span class="eyebrow">ESTIMATED COST</span>
       <h2 class="title-lg">예상 창업 비용 계산기 (30~100평)</h2>
-      <p class="sub-one">평수 슬라이더를 움직여 내 매장 예상 비용을 바로 확인하세요.</p>
+      <p class="calc-guide">평수 슬라이더를 움직여 <strong>내 매장 예상 비용</strong>을 <strong>바로 확인</strong>하세요.</p>
 
       <div class="calc-box">
         <div class="calc-top">
