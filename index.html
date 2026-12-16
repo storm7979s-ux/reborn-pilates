@@ -181,9 +181,7 @@
   }
   /* 계산기 안내 문구 강조 배지 */
   .calc-guide {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    display: block;
     width: fit-content;
     max-width: 100%;
     margin: 0 0 18px;
@@ -193,7 +191,7 @@
     border-left: 4px solid var(--red);
     border-radius: 10px;
     box-shadow: 0 4px 12px rgba(199, 0, 11, 0.08);
-    font-size: clamp(11px, 3.05vw, 15px);
+    font-size: clamp(11px, 3.15vw, 15px);
     font-weight: 800;
     line-height: 1.4;
     letter-spacing: -0.04em;
@@ -202,9 +200,12 @@
   }
   .calc-guide::before {
     content: "";
-    flex: 0 0 auto;
+    display: inline-block;
+    vertical-align: middle;
     width: 8px;
     height: 8px;
+    margin-right: 6px;
+    margin-top: -2px;
     border-radius: 50%;
     background: var(--red);
     box-shadow: 0 0 0 3px rgba(199, 0, 11, 0.15);
@@ -216,7 +217,8 @@
     50% { box-shadow: 0 0 0 5px rgba(199, 0, 11, 0.30); }
   }
   @media (max-width: 350px) {
-    .calc-guide { font-size: 9.5px; padding: 8px 8px; gap: 4px; letter-spacing: -0.05em; }
+    .calc-guide { font-size: 9.5px; padding: 8px 8px; letter-spacing: -0.05em; }
+    .calc-guide::before { margin-right: 4px; }
   }
 
   .hero-top {
