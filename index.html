@@ -1278,6 +1278,191 @@
     line-height: 1.5;
     margin-top: 6px;
   }
+
+  /* ===== Education Association Intro Film ===== */
+  .edu-film {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(150deg, #3D2F25 0%, #1E1510 100%);
+    border: 2px solid var(--red);
+    border-radius: 18px;
+    padding: 16px 14px 14px;
+    margin-bottom: 18px;
+    color: #FFFFFF;
+    box-shadow: 0 14px 30px rgba(199, 0, 11, 0.16);
+  }
+  .edu-film-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+  .edu-film-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--red);
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 999px;
+    line-height: 1.3;
+  }
+  .edu-film-dur {
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    border: 1px solid rgba(245, 208, 107, 0.45);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .edu-film h3 {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: clamp(20px, 5.4vw, 27px);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .edu-film h3 .hl-gold { color: var(--gold); }
+  .edu-film .edu-desc {
+    font-size: 13.5px;
+    line-height: 1.62;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 12px;
+  }
+  .film-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000000;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    margin-bottom: 12px;
+  }
+  .film-frame video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000000;
+  }
+  .edu-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .edu-facts div {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 11px;
+    padding: 9px 4px;
+    text-align: center;
+  }
+  .edu-facts strong {
+    display: block;
+    font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+    font-size: 21px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1.05;
+  }
+  .edu-facts span {
+    display: block;
+    margin-top: 3px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.84);
+    line-height: 1.3;
+  }
+
+  /* ===== Voice Interviews ===== */
+  .iv-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  .iv-tab {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .iv-tab .iv-tri { font-size: 9px; color: var(--red); line-height: 1; }
+  .iv-tab[aria-pressed="true"] {
+    background: var(--red);
+    border-color: var(--red);
+    color: #FFFFFF;
+    box-shadow: 0 6px 14px rgba(199, 0, 11, 0.22);
+  }
+  .iv-tab[aria-pressed="true"] .iv-tri { color: #FFFFFF; }
+  .iv-tab:focus-visible { outline: 2px solid var(--espresso); outline-offset: 2px; }
+  .iv-stage {
+    width: 100%;
+    background: #141418;
+    border-radius: 16px;
+    overflow: hidden;
+    margin: 0 auto 12px;
+  }
+  .iv-stage.landscape { aspect-ratio: 16 / 9; }
+  .iv-stage.portrait {
+    aspect-ratio: 9 / 16;
+    max-width: 288px;
+    border-radius: 18px;
+    box-shadow: 0 10px 24px rgba(61, 47, 37, 0.18);
+  }
+  .iv-stage video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #141418;
+  }
+  .iv-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--red);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .iv-meta strong { display: block; font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+  .iv-meta span.iv-role { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-top: 1px; line-height: 1.45; }
+  .iv-dur {
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--red);
+    background: var(--red-soft);
+    border: 1px solid rgba(199, 0, 11, 0.18);
+    border-radius: 999px;
+    padding: 4px 9px;
+    white-space: nowrap;
+  }
+  .iv-note { margin-top: 10px; font-size: 12px; color: var(--faint); line-height: 1.55; }
 </style>
 </head>
 <body>
@@ -1567,6 +1752,25 @@
         <span class="cred-pill">🩺 <strong>박사 자문위원</strong> 5인</span>
       </div>
 
+      <div class="edu-film" id="edu-film">
+        <div class="edu-film-head">
+          <span class="edu-film-badge">🎬 리본필라테스 교육협회 소개 영상</span>
+          <span class="edu-film-dur">0:52</span>
+        </div>
+        <h3>4,303명을 길러낸<br><span class="hl-gold">리본필라테스 교육협회</span></h3>
+        <p class="edu-desc">해부학·체형평가·움직임 분석을 기반으로 230시간 실전 교육을 진행하는 현장입니다. 전국 8개 거점(스튜디오 7 + 교육본점)과 함께 전문 강사를 양성합니다.</p>
+        <div class="film-frame">
+          <video controls playsinline webkit-playsinline preload="metadata" poster="videos/poster-edu-association.jpg" width="1280" height="720" src="videos/reborn-edu-association.mp4" aria-label="리본필라테스 교육협회 소개 영상">
+            이 브라우저에서는 영상이 재생되지 않습니다. <a href="videos/reborn-edu-association.mp4">교육협회 소개 영상 내려받기</a>
+          </video>
+        </div>
+        <div class="edu-facts">
+          <div><strong>4,303명</strong><span>누적 양성 강사</span></div>
+          <div><strong>230시간</strong><span>실전 교육 커리큘럼</span></div>
+          <div><strong>8개 거점</strong><span>스튜디오 7 + 교육본점</span></div>
+        </div>
+      </div>
+
       <div class="dir-grid">
         <div class="dir-card">
           <div class="dir-top">
@@ -1698,6 +1902,36 @@
     </div>
   </div>
 
+  <div class="band band-paper" id="interviews">
+    <div class="wrap">
+      <span class="eyebrow">VOICE OF REBORN · 가맹점·강사 인터뷰</span>
+      <h2 class="title-lg">가맹점도, 강사도, 수료생도<br><span class="hl-red">리본을 선택한 이유</span></h2>
+      <p class="sub-txt">창업부터 강사 양성, 해외 지부까지 — 리본필라테스를 직접 경험한 사람들의 이야기를 영상으로 확인하세요.</p>
+
+      <div class="iv-tabs" role="group" aria-label="인터뷰 영상 선택">
+        <button type="button" class="iv-tab" id="interview-manager" data-hash="#interview-manager" data-src="videos/reborn-interview-kimpo-manager.mp4" data-poster="videos/poster-interview-kimpo-manager.jpg" data-shape="landscape" data-name="이현주 점장님" data-role="리본필라테스 김포풍무점 · 가맹점 인터뷰" data-dur="6:42" aria-pressed="true"><span class="iv-tri">▶</span>이현주 점장 · 김포풍무점</button>
+        <button type="button" class="iv-tab" id="interview-jang-haeun" data-hash="#interview-jang-haeun" data-src="videos/reborn-interview-jang-haeun.mp4" data-poster="videos/poster-interview-jang-haeun.jpg" data-shape="portrait" data-name="장하은 강사" data-role="리본필라테스 교육협회 · 강사 인터뷰" data-dur="1:23" aria-pressed="false"><span class="iv-tri">▶</span>장하은 강사</button>
+        <button type="button" class="iv-tab" id="interview-yang-hye-gyeong" data-hash="#interview-yang-hye-gyeong" data-src="videos/reborn-interview-yang-hye-gyeong.mp4" data-poster="videos/poster-interview-yang-hye-gyeong.jpg" data-shape="portrait" data-name="양혜경 강사" data-role="리본필라테스 교육협회 · 강사 인터뷰" data-dur="1:14" aria-pressed="false"><span class="iv-tri">▶</span>양혜경 강사</button>
+        <button type="button" class="iv-tab" id="interview-lee-jong-hyeok" data-hash="#interview-lee-jong-hyeok" data-src="videos/reborn-interview-lee-jong-hyeok.mp4" data-poster="videos/poster-interview-lee-jong-hyeok.jpg" data-shape="portrait" data-name="이종혁 선생님" data-role="리본필라테스 교육 인터뷰" data-dur="2:55" aria-pressed="false"><span class="iv-tri">▶</span>이종혁 선생님</button>
+        <button type="button" class="iv-tab" id="interview-hikaru" data-hash="#interview-hikaru" data-src="videos/reborn-interview-hikaru.mp4" data-poster="videos/poster-interview-hikaru.jpg" data-shape="portrait" data-name="히카루" data-role="리본필라테스 도쿄지부 1기 · 자격 취득" data-dur="1:36" aria-pressed="false"><span class="iv-tri">▶</span>히카루 · 도쿄지부</button>
+      </div>
+
+      <div class="iv-stage landscape" id="ivStage">
+        <video id="ivVideo" controls playsinline webkit-playsinline preload="metadata" poster="videos/poster-interview-kimpo-manager.jpg" width="960" height="540" src="videos/reborn-interview-kimpo-manager.mp4" aria-label="이현주 점장님 가맹점 인터뷰 영상">
+          이 브라우저에서는 영상이 재생되지 않습니다. <a href="videos/reborn-interview-kimpo-manager.mp4">인터뷰 영상 내려받기</a>
+        </video>
+      </div>
+      <div class="iv-meta">
+        <div>
+          <strong id="ivName">이현주 점장님</strong>
+          <span class="iv-role" id="ivRole">리본필라테스 김포풍무점 · 가맹점 인터뷰</span>
+        </div>
+        <span class="iv-dur" id="ivDur">▶ 6:42</span>
+      </div>
+      <p class="iv-note">* 탭을 누르면 다른 인터뷰도 이어서 볼 수 있습니다. 가맹점·교육 현장 인터뷰로, 소감은 개인 경험에 따른 내용입니다.</p>
+    </div>
+  </div>
+
   <div class="band band-paper">
     <div class="wrap">
       <span class="eyebrow">ESTIMATED COST</span>
@@ -1822,6 +2056,52 @@
   pyeongRange.addEventListener('input', updateCalc);
   promoToggle.addEventListener('change', updateCalc);
   updateCalc();
+</script>
+<script>
+(function () {
+  var stage = document.getElementById('ivStage');
+  var video = document.getElementById('ivVideo');
+  if (!stage || !video) return;
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.iv-tab'));
+  var nameEl = document.getElementById('ivName');
+  var roleEl = document.getElementById('ivRole');
+  var durEl = document.getElementById('ivDur');
+
+  function selectTab(tab, autoplay) {
+    tabs.forEach(function (t) { t.setAttribute('aria-pressed', t === tab ? 'true' : 'false'); });
+    video.pause();
+    stage.className = 'iv-stage ' + tab.getAttribute('data-shape');
+    video.setAttribute('poster', tab.getAttribute('data-poster'));
+    video.setAttribute('src', tab.getAttribute('data-src'));
+    video.setAttribute('aria-label', tab.getAttribute('data-name') + ' 인터뷰 영상');
+    nameEl.textContent = tab.getAttribute('data-name');
+    roleEl.textContent = tab.getAttribute('data-role');
+    durEl.textContent = '▶ ' + tab.getAttribute('data-dur');
+    video.load();
+    if (autoplay) {
+      var p = video.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    }
+  }
+
+  function fromHash() {
+    var h = location.hash;
+    if (!h) return;
+    for (var i = 0; i < tabs.length; i++) {
+      if (tabs[i].getAttribute('data-hash') === h) { selectTab(tabs[i], false); return; }
+    }
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var wasPlaying = !video.paused && !video.ended;
+      selectTab(tab, wasPlaying);
+    });
+  });
+
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
 </script>
 </body>
 </html>
