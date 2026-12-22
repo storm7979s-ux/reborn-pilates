@@ -1463,7 +1463,308 @@
     white-space: nowrap;
   }
   .iv-note { margin-top: 10px; font-size: 12px; color: var(--faint); line-height: 1.55; }
+
+  /* ===== High-Conversion Effects (mktgroup style) ===== */
+
+  /* 1) Hero proof stat band */
+  .hero-stats-band {
+    position: relative;
+    background: linear-gradient(150deg, #241912 0%, #3D2F25 52%, #1E1510 100%);
+    border-top: 3px solid var(--red);
+    border-bottom: 3px solid var(--red);
+    padding: 28px 0 26px;
+    color: #FFFFFF;
+    overflow: hidden;
+  }
+  .hero-stats-band::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 82% 12%, rgba(245, 208, 107, 0.16), transparent 42%);
+    pointer-events: none;
+  }
+  .hero-stats-band .wrap { position: relative; }
+  .hs-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    margin-bottom: 16px;
+  }
+  .hs-kicker {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    margin-bottom: 5px;
+  }
+  .hs-title {
+    display: block;
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: clamp(19px, 5.2vw, 27px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+  }
+  .hs-badge {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--gold);
+    color: #2B2018;
+    font-size: 11.5px;
+    font-weight: 900;
+    padding: 6px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+    margin-bottom: 3px;
+  }
+  .hs-badge .hs-up { font-size: 11px; }
+  .hs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .hs-box {
+    position: relative;
+    background: #FFFFFF;
+    color: var(--espresso);
+    border-radius: 16px;
+    padding: 16px 12px 14px;
+    text-align: center;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.30);
+    border: 2px solid #FFFFFF;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .hs-box:hover { transform: translateY(-4px); box-shadow: 0 18px 32px rgba(0, 0, 0, 0.36); }
+  .hs-box.hs-gold {
+    background: linear-gradient(150deg, #FFE49A 0%, #F5D06B 100%);
+    border-color: #F5D06B;
+    color: #2B2018;
+  }
+  .hs-box.hs-red {
+    background: linear-gradient(150deg, var(--red) 0%, var(--red-deep) 100%);
+    border-color: var(--red);
+    color: #FFFFFF;
+  }
+  .hs-box::after {
+    content: "↗";
+    position: absolute;
+    top: 8px;
+    right: 9px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 900;
+    background: var(--red-soft);
+    color: var(--red);
+    line-height: 1;
+  }
+  .hs-box.hs-gold::after { background: rgba(43, 32, 24, 0.14); color: #2B2018; }
+  .hs-box.hs-red::after { background: rgba(255, 255, 255, 0.18); color: var(--gold); }
+  .hs-tag {
+    position: absolute;
+    top: 9px;
+    left: 9px;
+    font-style: normal;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(61, 47, 37, 0.10);
+    color: var(--espresso);
+  }
+  .hs-box.hs-red .hs-tag { background: rgba(255, 255, 255, 0.18); color: var(--gold); }
+  .hs-num {
+    display: block;
+    font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+    font-size: clamp(34px, 9.5vw, 46px);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: 0.01em;
+    color: var(--red);
+    margin: 14px 0 5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .hs-num small {
+    font-family: 'Pretendard', sans-serif;
+    font-size: 0.42em;
+    font-weight: 800;
+    margin-left: 2px;
+    letter-spacing: -0.02em;
+  }
+  .hs-box.hs-gold .hs-num { color: #2B2018; }
+  .hs-box.hs-red .hs-num { color: var(--gold); }
+  .hs-box > span {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: -0.03em;
+    color: var(--muted);
+  }
+  .hs-box.hs-gold > span { color: #4A3A28; }
+  .hs-box.hs-red > span { color: rgba(255, 255, 255, 0.9); }
+  @media (max-width: 560px) {
+    .hs-grid { grid-template-columns: 1fr; }
+    .hs-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      padding: 13px 16px;
+    }
+    .hs-box::after, .hs-tag { display: none; }
+    .hs-num { margin: 0; flex: 0 0 auto; font-size: clamp(30px, 8.4vw, 38px); }
+    .hs-box > span { flex: 1; font-size: 12.5px; }
+  }
+
+  /* 2) Infinite keyword marquee */
+  .marquee {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(90deg, #9E0009 0%, #C7000B 50%, #9E0009 100%);
+    border-top: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    padding: 12px 0;
+    color: #FFFFFF;
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 34s linear infinite;
+    will-change: transform;
+  }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    padding-right: 22px;
+    flex-shrink: 0;
+  }
+  .marquee-group span {
+    font-size: clamp(13px, 3.5vw, 16.5px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+  }
+  .marquee-group span em { font-style: normal; color: var(--gold); font-weight: 900; }
+  .marquee-group i {
+    font-style: normal;
+    color: var(--gold);
+    font-size: 11px;
+    line-height: 1;
+  }
+  @keyframes marqueeScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* 3) Direct-store revenue bar chart + count-up */
+  .rev-chart {
+    background: var(--warm);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .rc-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .rc-head strong {
+    font-size: clamp(13px, 3.4vw, 15px);
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.03em;
+  }
+  .rc-unit { font-size: 11px; font-weight: 700; color: var(--faint); white-space: nowrap; }
+  .rc-rows { display: grid; gap: 11px; }
+  .rc-row {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    align-items: center;
+    gap: 9px;
+  }
+  .rc-name { font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+  .rc-track {
+    position: relative;
+    height: 18px;
+    border-radius: 999px;
+    background: #ECE7E0;
+    overflow: hidden;
+  }
+  .rc-fill {
+    height: 100%;
+    width: calc(var(--w, 0) * 1%);
+    border-radius: 999px;
+    background: linear-gradient(90deg, #E2454E 0%, var(--red) 60%, var(--red-deep) 100%);
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.08);
+    transition: width 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  .rc-row.top .rc-fill { background: linear-gradient(90deg, #F5D06B 0%, #E8B93F 45%, var(--red) 100%); }
+  .rc-val {
+    font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--red);
+    line-height: 1;
+    min-width: 56px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .rc-row.top .rc-val { font-size: 22px; font-weight: 900; }
+  .js-anim .rev-chart:not(.in-view) .rc-fill { width: 0; }
+  .rev-chart.in-view .rc-fill { width: calc(var(--w, 0) * 1%); }
+
+  [data-count] { font-variant-numeric: tabular-nums; }
+
+  /* 4) Sticky CTA enhancements */
+  .cta-line { align-items: center; }
+  .cta-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: ctaDot 1.6s ease-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes ctaDot {
+    0% { box-shadow: 0 0 0 0 rgba(245, 208, 107, 0.55); }
+    70% { box-shadow: 0 0 0 7px rgba(245, 208, 107, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(245, 208, 107, 0); }
+  }
+  .cta-btn-phone { font-size: 12px; padding: 12px 6px; }
+  .cta-btn-form { font-size: 13px; padding: 12px 6px; }
+  @media (max-width: 360px) { .ph-word { display: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
+    .marquee { overflow-x: auto; }
+    .cta-dot { animation: none; }
+    .rc-fill { transition: none; }
+    .js-anim .rev-chart:not(.in-view) .rc-fill { width: calc(var(--w, 0) * 1%); }
+  }
 </style>
+<script>document.documentElement.classList.add('js-anim');</script>
 </head>
 <body>
 
@@ -1494,8 +1795,8 @@
           </div>
           <div class="hero-badges">
             <div class="hb-item"><span>점주 출근</span><strong>0%</strong></div>
-            <div class="hb-item"><span>매출 공개</span><strong>100%</strong></div>
-            <div class="hb-item solid"><span>월 순수익</span><strong>806만</strong></div>
+            <div class="hb-item"><span>매출 공개</span><strong data-count="100" data-suffix="%">100%</strong></div>
+            <div class="hb-item solid"><span>월 순수익</span><strong data-count="806" data-suffix="만">806만</strong></div>
           </div>
           <p class="hero-disclaim">* 월 순수익 806만 원은 직영점 실제 운영 사례 기준이며, 상권·운영 조건에 따라 상이할 수 있습니다.</p>
         </div>
@@ -1508,6 +1809,60 @@
       <div class="hero-manifesto">
         <span class="m-lead">매일 먹는 음식처럼, 매일 필요한 건강.</span>
         <p>필라테스는 유행을 소비하는 사업이 아니라<span class="m-one-line"><span class="hl-red">건강한 일상을 만드는 생활 밀착형 서비스</span>입니다.</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band hero-stats-band">
+    <div class="wrap">
+      <div class="hs-head">
+        <div>
+          <span class="hs-kicker">PROOF IN NUMBERS · 실제 운영 실적</span>
+          <strong class="hs-title">숫자로 증명하는 100% 오토 창업</strong>
+        </div>
+        <span class="hs-badge"><span class="hs-up">▲</span> 직영 3곳 매출 공개</span>
+      </div>
+      <div class="hs-grid">
+        <div class="hs-box hs-gold">
+          <em class="hs-tag">AUTO</em>
+          <strong class="hs-num" data-count="100" data-suffix="%">100%</strong>
+          <span>본사 운영<br>오토창업</span>
+        </div>
+        <div class="hs-box">
+          <em class="hs-tag">MAX</em>
+          <strong class="hs-num"><span data-count="5228">5,228</span><small>만 원</small></strong>
+          <span>직영 최고 월 매출<br>(철산점 · 2026 1~10월)</span>
+        </div>
+        <div class="hs-box hs-red">
+          <em class="hs-tag">NET</em>
+          <strong class="hs-num"><span data-count="806">806</span><small>만 원</small></strong>
+          <span>월 매출 3,000만 기준<br>점주 순수익 예시</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-label="리본필라테스 핵심 키워드">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span><em>100%</em> 본사 운영 오토창업</span><i>✦</i>
+        <span>직영 3곳 <em>평균 매출</em> 공개</span><i>✦</i>
+        <span>누적 양성 강사 <em>4,303명</em></span><i>✦</i>
+        <span><em>230시간</em> 실전 커리큘럼</span><i>✦</i>
+        <span>수익 300만 이하 로열티 <em>0원</em> (5호점 한정)</span><i>✦</i>
+        <span>점주 출근 <em>ZERO</em></span><i>✦</i>
+        <span>매출 <em>100%</em> 공개</span><i>✦</i>
+        <span>SINCE <em>2013</em> · 전국 8개 거점</span><i>✦</i>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span><em>100%</em> 본사 운영 오토창업</span><i>✦</i>
+        <span>직영 3곳 <em>평균 매출</em> 공개</span><i>✦</i>
+        <span>누적 양성 강사 <em>4,303명</em></span><i>✦</i>
+        <span><em>230시간</em> 실전 커리큘럼</span><i>✦</i>
+        <span>수익 300만 이하 로열티 <em>0원</em> (5호점 한정)</span><i>✦</i>
+        <span>점주 출근 <em>ZERO</em></span><i>✦</i>
+        <span>매출 <em>100%</em> 공개</span><i>✦</i>
+        <span>SINCE <em>2013</em> · 전국 8개 거점</span><i>✦</i>
       </div>
     </div>
   </div>
@@ -1602,9 +1957,9 @@
       <p class="sub-one">2013년부터 직접 운영하며 검증된 본사·직영 네트워크입니다.</p>
 
       <div class="net-summary">
-        <div class="net-stat"><strong>총 8곳</strong><span>스튜디오 7 + 교육본점 1</span></div>
-        <div class="net-stat"><strong>4,303명</strong><span>직접 양성 전문 강사</span></div>
-        <div class="net-stat"><strong>18,000+</strong><span>누적 네이버 리뷰</span></div>
+        <div class="net-stat"><strong>총 <span data-count="8">8</span>곳</strong><span>스튜디오 7 + 교육본점 1</span></div>
+        <div class="net-stat"><strong><span data-count="4303">4,303</span>명</strong><span>직접 양성 전문 강사</span></div>
+        <div class="net-stat"><strong><span data-count="18000">18,000</span>+</strong><span>누적 네이버 리뷰</span></div>
       </div>
 
       <div class="branch-grid">
@@ -1707,25 +2062,49 @@
       <div class="rev-cards">
         <div class="rev-card top">
           <small>철산점 월 평균</small>
-          <strong>5,348만</strong>
+          <strong><span data-count="5348">5,348</span>만</strong>
           <span>2026(1~10월) 5,228만</span>
         </div>
         <div class="rev-card">
           <small>합정점 월 평균</small>
-          <strong>4,579만</strong>
+          <strong><span data-count="4579">4,579</span>만</strong>
           <span>2026(1~10월) 3,971만</span>
         </div>
         <div class="rev-card">
           <small>마곡점 월 평균</small>
-          <strong>4,314만</strong>
+          <strong><span data-count="4314">4,314</span>만</strong>
           <span>2026(1~10월) 3,760만</span>
+        </div>
+      </div>
+
+      <div class="rev-chart" aria-label="2026년 1~10월 직영점 월 평균 매출 막대 그래프">
+        <div class="rc-head">
+          <strong>2026년 1~10월 직영점 월 평균 매출</strong>
+          <span class="rc-unit">단위: 만 원</span>
+        </div>
+        <div class="rc-rows">
+          <div class="rc-row top">
+            <span class="rc-name">철산점</span>
+            <div class="rc-track"><div class="rc-fill" style="--w: 100; --d: 0ms;"></div></div>
+            <strong class="rc-val"><span data-count="5228">5,228</span>만</strong>
+          </div>
+          <div class="rc-row">
+            <span class="rc-name">합정점</span>
+            <div class="rc-track"><div class="rc-fill" style="--w: 76; --d: 140ms;"></div></div>
+            <strong class="rc-val"><span data-count="3971">3,971</span>만</strong>
+          </div>
+          <div class="rc-row">
+            <span class="rc-name">마곡점</span>
+            <div class="rc-track"><div class="rc-fill" style="--w: 72; --d: 280ms;"></div></div>
+            <strong class="rc-val"><span data-count="3760">3,760</span>만</strong>
+          </div>
         </div>
       </div>
 
       <div class="receipt">
         <div class="receipt-head">
           <strong>월 428타임(매출 3,000만) 기준 손익</strong>
-          <span class="stamp">순수익 806만</span>
+          <span class="stamp">순수익 <span data-count="806">806</span>만</span>
         </div>
         <table class="ledger">
           <tr><td>월 매출 (1타임 평균 7만 × 428타임)</td><td>3,000만 원</td></tr>
@@ -1734,7 +2113,7 @@
           <tr><td>관리비</td><td>-100만 원</td></tr>
           <tr><td>로열티 (5%)</td><td>-150만 원</td></tr>
           <tr><td>직원기본급 (3명: 점장·팀장·전임)</td><td>-330만 원</td></tr>
-          <tr class="total"><td>점주 월 순수익</td><td>806만 원</td></tr>
+          <tr class="total"><td>점주 월 순수익</td><td><span data-count="806">806</span>만 원</td></tr>
         </table>
         <div class="royalty-alert">5호점까지 한정 · 점주 월 수익 300만 원 이하 시 로열티 0원 안전장치 적용</div>
       </div>
@@ -1765,9 +2144,9 @@
           </video>
         </div>
         <div class="edu-facts">
-          <div><strong>4,303명</strong><span>누적 양성 강사</span></div>
-          <div><strong>230시간</strong><span>실전 교육 커리큘럼</span></div>
-          <div><strong>8개 거점</strong><span>스튜디오 7 + 교육본점</span></div>
+          <div><strong><span data-count="4303">4,303</span>명</strong><span>누적 양성 강사</span></div>
+          <div><strong><span data-count="230">230</span>시간</strong><span>실전 교육 커리큘럼</span></div>
+          <div><strong><span data-count="8">8</span>개 거점</strong><span>스튜디오 7 + 교육본점</span></div>
         </div>
       </div>
 
@@ -2006,15 +2385,16 @@
     </div>
   </footer>
 
-  <div class="sticky-cta">
+  <div class="sticky-cta" role="complementary" aria-label="무료 가맹 상담 신청">
     <div class="cta-inner">
       <div class="cta-line">
+        <span class="cta-dot" aria-hidden="true"></span>
         <small>리본필라테스 가맹 문의 (오토 창업)</small>
         <strong>010-7447-8988</strong>
       </div>
       <div class="cta-actions">
-        <a class="cta-btn cta-btn-phone" href="tel:010-7447-8988">📞 전화 상담</a>
-        <a class="cta-btn cta-btn-form" href="https://docs.google.com/forms/d/e/1FAIpQLSeFnUElNsGSMm_5dPPt49DkI3D5qpJc_IOgTdoxSLET-kVJNw/viewform" target="_blank" rel="noopener">📝 가맹 상담 신청하기</a>
+        <a class="cta-btn cta-btn-phone" href="tel:010-7447-8988">📞 <span class="ph-word">전화 문의 </span>010-7447-8988</a>
+        <a class="cta-btn cta-btn-form" href="https://docs.google.com/forms/d/e/1FAIpQLSeFnUElNsGSMm_5dPPt49DkI3D5qpJc_IOgTdoxSLET-kVJNw/viewform" target="_blank" rel="noopener">무료 가맹 상담 신청</a>
       </div>
     </div>
   </div>
@@ -2101,6 +2481,70 @@
 
   window.addEventListener('hashchange', fromHash);
   fromHash();
+})();
+</script>
+<script>
+(function () {
+  try {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var counters = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+    var charts = Array.prototype.slice.call(document.querySelectorAll('.rev-chart'));
+
+    function fmt(n) { return Math.round(n).toLocaleString('ko-KR'); }
+
+    function animateCount(el) {
+      if (el.getAttribute('data-done') === '1') return;
+      el.setAttribute('data-done', '1');
+      var target = Number(el.getAttribute('data-count'));
+      var suffix = el.getAttribute('data-suffix') || '';
+      if (!isFinite(target) || reduce) { el.textContent = fmt(target) + suffix; return; }
+      var dur = 1400;
+      var start = null;
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(target * eased) + suffix;
+        if (p < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = fmt(target) + suffix;
+        }
+      }
+      el.textContent = fmt(0) + suffix;
+      requestAnimationFrame(step);
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      counters.forEach(animateCount);
+      charts.forEach(function (c) { c.classList.add('in-view'); });
+      return;
+    }
+
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var node = entry.target;
+        if (node.hasAttribute('data-count')) animateCount(node);
+        else node.classList.add('in-view');
+        obs.unobserve(node);
+      });
+    }, { threshold: 0.2, rootMargin: '0px 0px -6% 0px' });
+
+    counters.forEach(function (el) { obs.observe(el); });
+    charts.forEach(function (el) { obs.observe(el); });
+
+    window.addEventListener('load', function () {
+      counters.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) animateCount(el);
+      });
+      charts.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('in-view');
+      });
+    });
+  } catch (e) {}
 })();
 </script>
 </body>
