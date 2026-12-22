@@ -1698,7 +1698,7 @@
   .rc-rows { display: grid; gap: 11px; }
   .rc-row {
     display: grid;
-    grid-template-columns: 48px 1fr auto;
+    grid-template-columns: 48px 1fr 76px;
     align-items: center;
     gap: 9px;
   }
@@ -1726,8 +1726,9 @@
     font-weight: 800;
     color: var(--red);
     line-height: 1;
-    min-width: 56px;
+    min-width: 0;
     text-align: right;
+    white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
   .rc-row.top .rc-val { font-size: 22px; font-weight: 900; }
@@ -1735,6 +1736,19 @@
   .rev-chart.in-view .rc-fill { width: calc(var(--w, 0) * 1%); }
 
   [data-count] { font-variant-numeric: tabular-nums; }
+  /* Keep count-up spans from inheriting card label styles */
+  .rev-card strong [data-count],
+  .net-stat strong [data-count],
+  .edu-facts strong [data-count] {
+    display: inline;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+    line-height: inherit;
+    margin: 0;
+    letter-spacing: inherit;
+  }
 
   /* 4) Sticky CTA enhancements */
   .cta-line { align-items: center; }
